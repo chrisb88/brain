@@ -45,7 +45,7 @@ test('commands never commit or push and follow the search level', () => {
         assert.doesNotMatch(content, /docs\/superpowers|Code-Repository `second-brain`/, rel);
     }
     assert.match(text('plugin/commands/ingest.md'), /Nicht committen/);
-    assert.match(text('plugin/commands/ingest.md'), /`git status --porcelain -- \.`/);
+    assert.match(text('plugin/commands/ingest.md'), /`git status --porcelain -- \. ':\(exclude\)inbox'`/);
     assert.match(text('plugin/skills/brain/SKILL.md'), /^name: brain$/m);
     for (const level of ['hybrid', 'keyword', 'off']) {
         assert.match(text('plugin/skills/brain/SKILL.md'), new RegExp(`\\| \`${level}\` \\|`), level);
